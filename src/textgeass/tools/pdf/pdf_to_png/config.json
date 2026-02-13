@@ -1,0 +1,15 @@
+{
+  "verbose": true,
+  "log_file": "conversion.log",
+  "input_directory": "inputs",
+  "output_directory": "pdfs_images",
+  "max_dimension": 1980,
+  "dpi": 600,
+  "color_mode": "grayscale",
+  "image_format": "PNG",
+  "concurrent_jobs": 4,
+  "timeout": 60,
+  "retry_attempts": 3,
+  "trim_enabled": true,
+  "trim_threshold": 0.3
+}

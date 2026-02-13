@@ -1,0 +1,111 @@
+# API設定
+api_key: ${GEMINI_API_KEY}
+
+# モデル設定
+gemini_model: "gemini-3-flash-preview"
+
+# ディレクトリ設定
+input_dir: "pdfs_images"
+output_dir: "ocr_results_exam_pdfs"
+output_image_path: "output_images"
+
+# ログ設定
+log_level: "DEBUG"
+log_format: "%(asctime)s - %(levelname)s - %(message)s"
+log_file: "exam_conversion.log"
+
+# 処理対象ファイル形式
+archive_types:
+  - ".pdf"
+  - ".png"
+  - ".jpg"
+
+# 画像分析プロンプト
+image_prompt: |
+  以下の指示に従い、日本の国家資格である1級土木施工管理技士2次試験の試験問題を画像から分析し、適切なマークダウン形式で出力してください。
+
+  # Steps
+
+  1. **Identify Problem Type**: 問題の種類（例：記述式、図解式）を特定し、適切なMarkdownの見出しレベルを使用して文書化してください。
+
+  2. **Extract Content**:
+     - 問題文、選択肢、補足情報を正確に抽出してください。
+     - 抽出した内容を構造化するために、段落、リスト、引用ブロックなど適切なMarkdown要素を使用してください。
+
+  3. **Reproduce Diagrams**:
+     - 問題に図表が含まれている場合、それは土木工事で利用される資料です。あなたは国土交通省の土木技術者として詳細に説明してください。
+     - 可能な場合、ASCII artまたは表を使用して図表を再現してください。
+
+  4. **Mathematical Notations**:
+     - 数式や特殊記号を可能な限り正確に表現するために、Markdownの数式表記機能を使用してください。
+
+  5. **Emphasize Important Information**:
+     - 問題に関連する重要な注意事項や追加情報を強調するために、Markdownの強調機能を使用してください。
+
+  # Output Format
+
+  - 出力は読みやすいMarkdown構造でフォーマットしてください。
+  - 元の画像の情報の正確性と忠実性を可能な限り維持してください。
+  - 明確性と読みやすさを促進するために、適切なMarkdown要素と構造を使用してください。
+
+  # Notes
+
+  - 元の問題の正確な内容、重要な要素、ニュアンスに注意を払ってください。
+  - 図表や複雑な書式をMarkdownの制約内で明確に表現してください。
+  - 情報を適切に伝え、理解を深めるために、Markdown要素を柔軟に適用してください。
+
+# 画像処理設定
+image_preprocessing:
+  resize:
+    enabled: true
+    max_width: 1600
+    max_height: 1600
+  enhance:
+    enabled: true
+    contrast: 1.2
+    sharpness: 1.1
+
+# 図の保存設定
+figure_importance_threshold: 0.5
+figure_naming_method: "sequential"
+
+# リトライ設定
+max_retries: 3
+retry_delay: 5
+
+# 言語設定
+language:
+  text: "日本語"
+
+# OCR設定
+ocr:
+  engine: "gemini-3-flash-preview"
+  language: "jpn"
+
+# 出力フォーマット設定
+output_format:
+  primary: "markdown"
+  secondary: "html"
+
+# 画像最適化設定
+image_optimization:
+  enabled: true
+  compare_formats:
+    - "png"
+    - "jpg"
+  select: "smallest"
+
+# セキュリティ設定
+security:
+  encrypt_output: false
+  delete_original_after_processing: false
+
+# パフォーマンス設定
+performance:
+  parallel_processing: true
+  max_threads: 4
+
+# デバッグ設定
+debug:
+  verbose_output: true
+  save_intermediate_results: false

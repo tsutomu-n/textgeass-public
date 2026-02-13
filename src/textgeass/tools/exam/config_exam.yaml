@@ -1,0 +1,18 @@
+# config_exam.yaml
+project_id: "your-project-id"
+location: "us-central1"
+input_dir: "pdfs_images"
+output_dir: "ocr_results_exam_pdfs"
+# output_file: "output.md"
+output_image_path: "output_images"
+log_level: "DEBUG"
+log_format: "%(asctime)s - %(levelname)s - %(message)s"
+# gemini_model: "gemini-3-flash-preview"
+gemini_model: "gemini-3-flash-preview"
+image_prompt: "この画像について説明してください。"
+archive_types:
+  - ".pdf"
+  - ".png"
+  - ".jpg"
+# gemini_api_key
+api_key: ${API_KEY}

@@ -1,0 +1,29 @@
+# Gemini APIキー
+gemini_api_key: AIzaSyA7PFlNvpiqRVR-bWmEncy0oAhrMe4IqYw
+
+# 入力フォルダ
+input_folder: md2json
+
+# OCR結果の出力先フォルダ
+ocr_results_dir: md2json_results
+
+# 処理対象の画像フォーマット
+image_formats:
+  - .png
+  - .jpg
+  - .jpeg
+
+# ログレベル (DEBUG, INFO, WARNING, ERROR, CRITICAL)
+log_level: DEBUG
+
+# ログファイル名
+log_file: logs/md2json.log
+
+# ログフォーマット
+log_format: "%(asctime)s - %(levelname)s - %(message)s"
+
+# 表データの抽出に使用する正規表現
+table_regex: '年度.*?(?=\n第|\Z)'
+
+# 表データの区切り文字
+table_separator: r"\s{2,}"

@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "TextGeass"
+version = "0.0.1"
+description = "AI-powered OCR pipeline: PDF→Text with Gemini, preprocessing, and intelligent recovery"
+requires-python = ">=3.12, <3.13"
+
+dependencies = [
+    "pillow>=12.1.0",
+    "pyyaml>=6.0.3",
+    "pydantic>=2.12.5",
+    "python-dotenv>=1.2.1",
+    "numpy>=2,<2.3.0",
+    "opencv-python-headless>=4.12.0.88",
+    "google-genai>=1.57.0",
+    "tenacity>=9.1.2",
+    "pymupdf>=1.26.7",
+    "tqdm>=4.67.1",
+    "weasyprint>=68.0",
+]
+
+[project.optional-dependencies]
+runner = [
+    "textual>=7.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "ruff>=0.14.11",
+    "mypy>=1.19.1",
+    "pre-commit>=4.5.1",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/textgeass"]
+
+[tool.ruff]
+# ターゲットのPythonバージョン
+target-version = "py312"
+# 1行の最大文字数
+line-length = 120
+
+[tool.ruff.lint]
+# 無視するルール
+ignore = ["E501"]
+# インポートの並び替えを有効化
+select = ["E", "F", "I"]
+
+# テストファイル用の特別なルール
+[tool.ruff.lint.per-file-ignores]
+"test_*.py" = ["E402", "F401", "F403", "F405"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false  # 段階的に型チェックを導入するために一時的に無効化
+disallow_incomplete_defs = false  # 段階的に型チェックを導入するために一時的に無効化
+check_untyped_defs = true
+disallow_untyped_decorators = false  # デコレータの型チェックを一時的に無効化
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+no_implicit_reexport = true
+ignore_missing_imports = true  # サードパーティライブラリの型情報がない場合に無視
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+    "/archive",
+    "/.git*",
+    "/.windsurf",
+    "/現状*",
+    "/次の実装計画*",
+    "*.log",
+    "__pycache__",
+    "*.pyc",
+]
