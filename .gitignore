@@ -8,6 +8,7 @@ __pycache__/
 __pypackages__/
 pip-wheel-metadata/
 .env
+/config.yaml
 .venv
 venv/
 ENV/
