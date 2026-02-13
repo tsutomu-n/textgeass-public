@@ -78,6 +78,7 @@ uv run python -m textgeass.cli -c config.yaml images --input inputs_images/<job>
 
 - PDF一括処理: PDF→PNG→前処理→OCR（`run`）
 - 画像一括処理: 原本画像→前処理→OCR（`images`、前処理は必須）
+- OCRエンジン切替: `gemini` / `gemini_v2`
 - 前処理（設定でON/OFF可能）:
   - グレースケール、ノイズ除去、コントラスト強調、傾き補正、二値化、解像度最適化、クロップ
 - OCR補助:
@@ -185,8 +186,11 @@ scripts/md2html path/to/file.md
 - 生成物クリーンアップ:
   - `cleanup_days`（未設定/nullで無効）
 - OCR（Gemini）:
-  - `model`
-  - `gemini_ocr.model` / `gemini_ocr.user_prompt` など
+  - `ocr.engine`（`gemini` / `gemini_v2`）
+  - `ocr.model` / `gemini_ocr.model`
+  - プロンプト優先順位: `gemini_ocr.user_prompt` ＞ `gemini_ocr.base_prompt + gemini_ocr.prompt_profile(or domain_prompt)` ＞ 既定文
+  - `gemini_ocr.prompt_joiner`（base/domain結合文字）
+  - `--use-segments` は `gemini` のみ対応（`gemini_v2` では無視される）
 
 ## 必要要件
 
@@ -221,10 +225,13 @@ src/textgeass/
     exam/
 docs/
 tests/
-archive/legacy/
 ```
 
 ## テスト
 ```bash
 uv run pytest -q
+```
+環境によって `ModuleNotFoundError: genanki` が出る場合:
+```bash
+uv add --group dev genanki
 ```
